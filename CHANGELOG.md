@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file, per [the Keep a Changelog standard](http://keepachangelog.com/).
 
+## [Unreleased]
+
+### Added
+
+- `backup_keep_for` input to set how many days the Live backups are kept before Test is promoted to Live. Default: `30`. Pantheon now rejects manual backups kept longer than 180 days.
+
 ## [v1.0.2] - 2024-08-05
 
 ### Changed

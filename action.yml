@@ -42,6 +42,10 @@ inputs:
     description: 'Backup Pantheon Live site and promote Test to Live'
     required: false
     default: 'no'
+  backup_keep_for:
+    description: 'Number of days to keep the Live backups made before promoting Test to Live (1 to 180)'
+    required: false
+    default: '30'
 runs:
   using: 'docker'
   image: 'docker://ghcr.io/10up/pantheon-wp-deploy-action:latest'

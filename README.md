@@ -33,6 +33,7 @@
 | `git_user_name` | False | GIT user name needed to pull and push to the Pantheon's repository |
 | `git_user_email` | False | GIT user email address needed to pull and push to the Pantheon's repository |
 | `promote_test_to_live` | False | Backups Pantheon Live site and promotes Test to Live. If this value is set to `yes`(must be an exact match) the action will only backup the Live site, promote Test to Live and then exits; all other steps will be ignored. This input is applied on actions executed from the main branch only. The workflow **must** use `workflow_dispatch` as trigger in order to manually execute this action  |
+| `backup_keep_for` | False | Number of days to keep the Live backups that the action makes before it promotes Test to Live. Pantheon accepts 1 to 180 days. Default: `30` |
 
 # Examples
 
