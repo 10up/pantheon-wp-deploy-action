@@ -17,8 +17,8 @@ if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${INPUT_PROMOTE_TEST_T
 
   echo "Backing up ${INPUT_SITE_NAME}.live before deploying"
   terminus auth:login --machine-token="${INPUT_TERMINUS_TOKEN}"
-  terminus -y backup:create --element code "${INPUT_SITE_NAME}".live
-  terminus -y backup:create --element database "${INPUT_SITE_NAME}".live
+  terminus -y backup:create --element code --keep-for="${INPUT_BACKUP_KEEP_FOR:-30}" "${INPUT_SITE_NAME}".live
+  terminus -y backup:create --element database --keep-for="${INPUT_BACKUP_KEEP_FOR:-30}" "${INPUT_SITE_NAME}".live
 
   echo "Deploying to ${INPUT_SITE_NAME}.live"
   terminus -y env:deploy "${INPUT_SITE_NAME}".live
